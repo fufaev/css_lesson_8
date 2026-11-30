@@ -1,0 +1,59 @@
+/* Фотогалерея на CSS3. Корзун Анастасия, ППОИС2609
+   Мой вариант: scale(0.75) на scale(1.1), тень цвета морской волны */
+body {
+  margin: 0;
+  padding: 20px 16px;
+  background: #f4efe6;
+  font-family: Arial, sans-serif;
+}
+h1 {
+  margin: 0 0 10px;
+  text-align: center;
+  color: #1f6f8b;
+}
+/* Вместо align="center" и float: left — flex, чтобы галерея была по центру
+   и переносилась на планшете и телефоне */
+.hovergallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.hovergallery a {
+  display: block;
+}
+.hovergallery img {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 300 / 204;
+  object-fit: cover;
+  -webkit-transform: scale(0.75);        /* Webkit: уменьшить изображения до 0.75 от оригинала */
+  -moz-transform: scale(0.75);           /* Для Mozilla */
+  -o-transform: scale(0.75);             /* Для Opera */
+  transform: scale(0.75);
+-webkit-transition-duration: 0.5s;     /* Webkit: продолжительность анимации */
+  -moz-transition-duration: 0.5s;        /* Для Mozilla */
+  -o-transition-duration: 0.5s;          /* Для Opera */
+  transition-duration: 0.5s;
+ opacity: 0.55;                         /* Первоначальная полупрозрачность */
+  margin: 5px;                           /* Отступы между изображениями */
+  border-radius: 6px;
+}
+.hovergallery img:hover {
+  -webkit-transform: scale(1.1);         /* Webkit: увеличение до 1.1 от оригинала */
+  -moz-transform: scale(1.1);            /* Для Mozilla */
+  -o-transform: scale(1.1);              /* Для Opera */
+  transform: scale(1.1);
+  -webkit-box-shadow: 0px 6px 24px rgba(31, 111, 139, 0.65);  /* Для Safari */
+  -moz-box-shadow: 0px 6px 24px rgba(31, 111, 139, 0.65);     /* Для Mozilla */
+  box-shadow: 0px 6px 24px rgba(31, 111, 139, 0.65);          /* Тень цвета морской волны, смещена вниз */
+  opacity: 1;
+  position: relative;
+  z-index: 1;                            /* Увеличенная картинка поверх соседних */
+}
+
+/* Своими словами */
+/* transition-duration: 0.5s задаёт длительность плавного перехода между обычным состоянием изображения и :hover. Благодаря этому масштаб, прозрачность и тень меняются за полсекунды, а без этого свойства эффект появлялся бы резко, мгновенно. */
